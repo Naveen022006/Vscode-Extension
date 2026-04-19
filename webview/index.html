@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="{{cssUri}}" />
+  <title>Dev Music Hub</title>
+</head>
+<body>
+
+  <!-- ── Tab bar ─────────────────────────────────────────────────── -->
+  <div class="tab-bar">
+    <button class="tab active" data-tab="local">Local Music</button>
+    <button class="tab" data-tab="spotify">Spotify</button>
+  </div>
+
+  <!-- ── Local Music Panel ───────────────────────────────────────── -->
+  <div id="local-panel" class="panel active">
+    <button id="pick-folder-btn" class="btn primary full-width">Open Folder</button>
+
+    <div id="local-empty" class="empty-state">
+      <p>No music loaded.</p>
+      <p>Select a folder with .mp3 files.</p>
+    </div>
+
+    <div id="local-playlist" class="playlist" style="display:none;"></div>
+
+    <!-- Now Playing bar (local) -->
+    <div id="local-now-playing" class="now-playing" style="display:none;">
+      <div class="now-playing-info">
+        <div class="track-name" id="local-track-name">--</div>
+        <div class="track-artist" id="local-track-artist">--</div>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" id="local-prev" title="Previous">&#9198;</button>
+        <button class="ctrl-btn play-btn" id="local-play" title="Play/Pause">&#9654;</button>
+        <button class="ctrl-btn" id="local-next" title="Next">&#9197;</button>
+      </div>
+      <div class="progress-container">
+        <span id="local-time-current">0:00</span>
+        <input type="range" id="local-progress" class="progress-bar" min="0" max="100" value="0" />
+        <span id="local-time-total">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Spotify Panel ───────────────────────────────────────────── -->
+  <div id="spotify-panel" class="panel">
+    <!-- URL input -->
+    <div class="spotify-input-section">
+      <input type="text" id="spotify-url-input" class="full-input"
+        placeholder="Paste Spotify link here..." />
+      <button id="spotify-load-btn" class="btn primary full-width">Load</button>
+      <p class="input-hint">Right-click song in Spotify &rarr; Share &rarr; Copy link</p>
+    </div>
+
+    <!-- Quick playlists -->
+    <div class="section-title">Quick Play</div>
+    <div id="spotify-examples" class="playlist compact">
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M">
+        <div class="item-info">
+          <div class="item-name">Today's Top Hits</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DX0XUsuxWHRQd">
+        <div class="item-info">
+          <div class="item-name">RapCaviar</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DX1lVhptIYRda">
+        <div class="item-info">
+          <div class="item-name">Hot Hits India</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DWTx0xog3gN3q">
+        <div class="item-info">
+          <div class="item-name">Bollywood Butter</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DX4SBhb3fqCJd">
+        <div class="item-info">
+          <div class="item-name">Are &amp; Be</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DX4o1oenSJRJd">
+        <div class="item-info">
+          <div class="item-name">Lofi Beats</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DXbITWG1ZJKYt">
+        <div class="item-info">
+          <div class="item-name">Jazz Vibes</div>
+        </div>
+      </div>
+      <div class="playlist-item" data-url="https://open.spotify.com/playlist/37i9dQZF1DX5Ejj0EkURtP">
+        <div class="item-info">
+          <div class="item-name">All Out 2010s</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotify Embed Player -->
+    <div id="spotify-embed-container" class="embed-container" style="display:none;">
+      <iframe
+        id="spotify-embed"
+        src=""
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Hidden audio element for local playback -->
+  <audio id="audio-player"></audio>
+
+  <script src="{{jsUri}}"></script>
+</body>
+</html>

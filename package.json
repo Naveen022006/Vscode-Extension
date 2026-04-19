@@ -1,0 +1,89 @@
+{
+  "name": "dev-music-hub",
+  "displayName": "Dev Music Hub",
+  "description": "Play local music and control Spotify from within VS Code",
+  "version": "1.0.0",
+  "publisher": "dev-music-hub",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [],
+      "activitybar": []
+    },
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "devMusicHub.sidebarView",
+          "name": "Dev Music Hub"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "devMusicHub.open",
+        "title": "Open Dev Music Hub",
+        "category": "Dev Music Hub"
+      },
+      {
+        "command": "devMusicHub.playLocal",
+        "title": "Play Local Music",
+        "category": "Dev Music Hub"
+      },
+      {
+        "command": "devMusicHub.connectSpotify",
+        "title": "Connect Spotify",
+        "category": "Dev Music Hub"
+      },
+      {
+        "command": "devMusicHub.playPause",
+        "title": "Play / Pause",
+        "category": "Dev Music Hub"
+      },
+      {
+        "command": "devMusicHub.next",
+        "title": "Next Track",
+        "category": "Dev Music Hub"
+      },
+      {
+        "command": "devMusicHub.previous",
+        "title": "Previous Track",
+        "category": "Dev Music Hub"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "devMusicHub.playPause",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "devMusicHub.next",
+        "key": "ctrl+alt+right",
+        "mac": "cmd+alt+right"
+      },
+      {
+        "command": "devMusicHub.previous",
+        "key": "ctrl+alt+left",
+        "mac": "cmd+alt+left"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0"
+  }
+}
